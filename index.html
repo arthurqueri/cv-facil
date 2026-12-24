@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <link rel="icon" type="image/svg+xml" href="/src/assets/favicon.svg">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Fácil — Arquitetura de Currículos Otimizados para ATS</title>
+    <meta name="description"
+        content="Gere currículos otimizados para ATS automaticamente com rigor técnico e estética clássica dithered.">
+    <link rel="stylesheet" href="/src/style.css">
+    <script type="module" src="/src/main.js"></script>
+</head>
+
+<body>
+    <!-- Moldura Perfeita da Viewport (Unificada, Zero Sobreposição) -->
+    <div class="screen-frame-viewport"></div>
+
+    <!-- React Bits WebGL Dither Shader Canvas -->
+    <div id="dither-bg" class="dither-bg-canvas"></div>
+
+    <script type="module" src="/src/dither-mount.jsx"></script>
+
+    <script type="module">
+        import { injectNavbar } from '/src/lib/layout.js';
+        injectNavbar({ activePage: 'landing' });
+    </script>
+
+    <!-- Hero Estilo Hermes Agent (Nous Research): Split 50/50 com Escultura Clássica e Terminal Técnico -->
+    <section class="hermes-hero">
+        <div class="hermes-hero-left">
+            <h1 class="hermes-hero-title type-hero">
+                O Currículo que Cresce com Sua Carreira.
+            </h1>
+            <p class="hermes-hero-desc type-body">
+                Engenharia de precisão para romper os filtros da Gupy, Workday e Greenhouse. Adapte suas experiências para aprovação máxima em minutos.
+            </p>
+
+            <div class="hermes-btn-row">
+                <a href="/pages/step-profile.html" class="hermes-btn-primary type-tech">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    CRIAR NOVO CURRÍCULO
+                </a>
+                <a href="/pages/result.html?import=1" id="btn-hero-edit-pdf" class="hermes-btn-ghost type-tech">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    IMPORTAR PDF EXISTENTE
+                </a>
+                <input type="file" id="landing-pdf-input" accept="application/pdf" style="display:none;" />
+            </div>
+        </div>
+
+        <!-- Hero Right: Arte Clássica Grega Dithered -->
+        <div class="hermes-hero-right">
+            <div class="hermes-art-container">
+                <div class="hermes-statue-card">
+                    <span class="hermes-corner tl"></span>
+                    <span class="hermes-corner tr"></span>
+                    <span class="hermes-corner bl"></span>
+                    <span class="hermes-corner br"></span>
+                    <img src="/src/assets/greek-statue-dither.png" alt="Classical Sculpture Dithered" class="hermes-statue-img" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demonstração Real de Produto: Antes vs Depois no Robô ATS -->
+    <section class="landing-comparison-section">
+        <div class="comparison-card">
+            <div class="comparison-grid">
+                <!-- Antes: CV Genérico Descartado -->
+                <div class="comparison-pane before">
+                    <span class="pane-badge weak type-tech">✕ CV Original (Genérico)</span>
+                    <div class="pane-role type-editorial">Desenvolvedor Backend</div>
+                    <div class="pane-company type-tech">Tech Solutions • 2022 - 2024</div>
+                    <p class="pane-text type-body">
+                        "Responsável pelo desenvolvimento de novas features e correção de bugs no backend da plataforma web. Trabalhei com a equipe de engenharia em entregas contínuas e melhorias no banco de dados."
+                    </p>
+                    <div class="pane-footer type-tech">
+                        <span style="color:var(--color-text-tertiary);">Faltam 4 keywords críticas</span>
+                        <span class="score red">Score ATS: 38% (Descartado)</span>
+                    </div>
+                </div>
+
+                <!-- Depois: Otimizado pelo CV Fácil -->
+                <div class="comparison-pane">
+                    <span class="pane-badge optimized type-tech">✓ Otimizado pelo CV Fácil</span>
+                    <div class="pane-role type-editorial">Engenheiro de Software Backend</div>
+                    <div class="pane-company type-tech">Tech Solutions • 2022 - 2024</div>
+                    <p class="pane-text type-body">
+                        "Arquitetei microsserviços de alta disponibilidade em <span class="kw-match">Go</span> e <span class="kw-match">PostgreSQL</span>, reduzindo a latência de consultas em 35%. Implementei pipelines automatizados de <span class="kw-match">CI/CD</span> em contêineres <span class="kw-match">Docker</span> na nuvem <span class="kw-match">AWS</span>."
+                    </p>
+                    <div class="pane-footer type-tech">
+                        <span style="color:var(--color-text-secondary);">Todas as keywords no contexto</span>
+                        <span class="score green">Score ATS: 96% (Aprovado)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Números — Prova Social Direta -->
+    <section class="landing-stats">
+        <div class="stat-item">
+            <span class="stat-number type-heading">2min</span>
+            <span class="stat-label type-tech">TEMPO DE GERAÇÃO</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+            <span class="stat-number type-heading">96%+</span>
+            <span class="stat-label type-tech">ADERÊNCIA ATS MÉDIA</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+            <span class="stat-number type-heading">PDF</span>
+            <span class="stat-label type-tech">EXPORTAÇÃO DETERMINÍSTICA</span>
+        </div>
+    </section>
+
+    <!-- Como Funciona — Fluxo Editorial -->
+    <section class="landing-features">
+        <h2 class="section-title type-tech">FLUXO DO SISTEMA // PIPELINE</h2>
+        <div class="editorial-flow">
+            <div class="editorial-step">
+                <div class="editorial-step-num type-tech">01</div>
+                <div class="editorial-step-title type-heading">Extração e Perfil</div>
+                <p class="editorial-step-desc type-body">Importe seu currículo em PDF ou preencha suas experiências. Seus dados são processados localmente no navegador, sem vazamentos.</p>
+            </div>
+            <div class="editorial-step">
+                <div class="editorial-step-num type-tech">02</div>
+                <div class="editorial-step-title type-heading">Cruzamento com a Vaga</div>
+                <p class="editorial-step-desc type-body">Cole a descrição do cargo desejado. O sistema disseca os requisitos exigidos pelos filtros da Gupy, Workday e Greenhouse.</p>
+            </div>
+            <div class="editorial-step">
+                <div class="editorial-step-num type-tech">03</div>
+                <div class="editorial-step-title type-heading">Redação STAR & PDF</div>
+                <p class="editorial-step-desc type-body">Sua experiência é reescrita com métricas concretas de impacto, diagramada com rigor tipográfico e pronta para envio imediato.</p>
+            </div>
+        </div>
+    </section>
+
+    <hr class="dither-divider" style="max-width:78rem;margin:0 auto 4rem;">
+
+    <!-- Seção Editorial / Manifesto com o Leão Medieval Dithered em Posição Disruptiva Assimétrica (Zero Badges Cringes) -->
+    <section class="landing-manifesto-section" style="max-width:78rem;margin:0 auto 5rem;padding:0 2rem;position:relative;z-index:2;">
+        <article class="manifesto-card" style="position:relative;border:1px solid rgba(125,226,209,0.35);background:#101313;padding:3.5rem 3rem;overflow:visible;">
+            <!-- Marcadores de cantos brutalistas -->
+            <span class="hermes-corner tl"></span>
+            <span class="hermes-corner tr"></span>
+            <span class="hermes-corner bl"></span>
+            <span class="hermes-corner br"></span>
+
+            <!-- Leão Medieval Dithered Disruptivo (Sangria e Sobreposição Assimétrica) -->
+            <div class="manifesto-lion-wrap" style="position:absolute;right:-2.5rem;top:-4.5rem;width:380px;pointer-events:none;z-index:2;opacity:0.85;filter:drop-shadow(0 14px 32px rgba(0,0,0,0.9));">
+                <img src="/src/assets/pngegg-dithered.svg" alt="Leão Medieval Dithered" style="width:100%;height:auto;display:block;image-rendering:pixelated;image-rendering:crisp-edges;" />
+            </div>
+
+            <!-- Conteúdo Textual com Hierarquia Editorial Flutuando sobre a Arte (Zero Badges Cringes) -->
+            <div style="position:relative;z-index:3;max-width:44rem;">
+                <h3 class="type-editorial" style="font-size:clamp(1.5rem, 3vw, 2.15rem);color:var(--palette-snow);margin-bottom:1.25rem;line-height:1.22;letter-spacing:-0.01em;">
+                    A Soberania do Candidato Diante dos Filtros Invisíveis
+                </h3>
+                
+                <p class="type-body" style="color:rgba(255,250,251,0.85);font-size:1.025rem;line-height:1.85;margin-bottom:2rem;">
+                    Algoritmos de triagem corporativa operam descartando 98% dos currículos antes de qualquer olhar humano. Nossa arquitetura restaura a densidade técnica e a autoridade executiva de cada conquista, rompendo os bloqueios da Gupy, Workday e Greenhouse com rigor cirúrgico e precisão determinística.
+                </p>
+
+                <div style="display:flex;flex-wrap:wrap;gap:2rem;font-size:0.8125rem;color:var(--color-text-muted);border-top:1px dashed rgba(125,226,209,0.25);padding-top:1.5rem;" class="type-tech">
+                    <span>✓ ZERO DADOS ENVIADOS A SERVIDORES EXTERNOS</span>
+                    <span>✓ REGRAS DETERMINÍSTICAS DE FORMATAÇÃO</span>
+                    <span>✓ 100% BLINDADO CONTRA PARSERS</span>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <!-- Explicação do ATS -->
+    <section class="landing-ats">
+        <div class="ats-explanation">
+            <div class="ats-explanation-label type-resistance">
+                <span class="ats-dot"></span>
+                CLASSiFiED // CENSURA DE CANDiDATOS
+            </div>
+            <h2 class="type-heading">O algoritmo invisível que elimina <span class="text-error">98% dos candidatos</span></h2>
+            <div class="ats-card dither-card">
+                <h3 class="type-heading">O que é ATS (Applicant Tracking System)?</h3>
+                <p class="type-body">
+                    É o sistema que corporações globais usam para <strong>escanear e classificar currículos automaticamente</strong> antes de um humano avaliar. Se o documento não contiver a nomenclatura técnica e o contexto exato da vaga, a candidatura é descartada sem aviso.
+                </p>
+                <div class="ats-redaction-sample type-resistance" style="margin-top:1.25rem;padding:0.75rem 1rem;background:rgba(19,21,21,0.85);border:1px dashed rgba(248,113,113,0.45);color:#f87171;font-size:1.15rem;">
+                    REDACTED CANDiDATE // MiSSiNG KEYWORDS // FiLTER REJECTED
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="landing-final-cta">
+        <h2 class="type-hero">Pronto para romper os filtros ATS?</h2>
+        <a href="/pages/step-profile.html" class="hermes-btn-primary type-tech" style="margin-top:1rem;display:inline-flex;">
+            INICIAR AGORA // CRIAR CURRÍCULO
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="landing-footer">
+        <div class="footer-inner">
+            <div class="footer-links">
+                <div>
+                    <h4>SISTEMA</h4>
+                    <a href="/pages/step-profile.html">Gerador de Currículo</a>
+                    <a href="/pages/dashboard.html">Dashboard</a>
+                </div>
+                <div>
+                    <h4>SEGURANÇA</h4>
+                    <span>Privacidade Local</span>
+                    <span>Zero Tracking</span>
+                </div>
+                <div>
+                    <h4>FORMATOS</h4>
+                    <span>PDF Determinístico</span>
+                    <span>Modelos ATS Compliant</span>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>CV FÁCIL // ATS ARCHITECT © 2026</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { extractDeterministicCVFromPDF } from '/src/lib/deterministic-pdf.js';
+        import { updateProfile, setState } from '/src/lib/store.js';
+
+        // Terminal copy button
+        const btnCopy = document.getElementById('btn-copy-terminal');
+        if (btnCopy) {
+            btnCopy.addEventListener('click', () => {
+                navigator.clipboard.writeText('cv-facil optimize --model=star --ats=greenhouse');
+                btnCopy.innerHTML = '<span style="color:var(--palette-aqua);font-size:0.6875rem;">COPIADO</span>';
+                setTimeout(() => {
+                    btnCopy.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+                }, 2000);
+            });
+        }
+
+        const btnEditPdf = document.getElementById('btn-hero-edit-pdf');
+        const inputPdf = document.getElementById('landing-pdf-input');
+
+        if (btnEditPdf && inputPdf) {
+            btnEditPdf.addEventListener('click', (e) => {
+                if (e.button === 0 && !e.ctrlKey && !e.metaKey) {
+                    e.preventDefault();
+                    inputPdf.click();
+                }
+            });
+
+            inputPdf.addEventListener('change', async (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                const origHtml = btnEditPdf.innerHTML;
+                btnEditPdf.innerHTML = '<div class="spinner" style="width:1rem;height:1rem;border-width:2px;margin-right:0.4rem;"></div> LENDO PDF...';
+                btnEditPdf.style.pointerEvents = 'none';
+
+                try {
+                    const { profile, generatedCV } = await extractDeterministicCVFromPDF(file);
+                    updateProfile(profile);
+                    setState({ generatedCV });
+                    window.location.href = '/pages/result.html';
+                } catch (err) {
+                    console.error('Erro ao processar PDF:', err);
+                    alert('Erro ao carregar PDF: ' + (err.message || 'Tente novamente.'));
+                    btnEditPdf.innerHTML = origHtml;
+                    btnEditPdf.style.pointerEvents = 'auto';
+                } finally {
+                    inputPdf.value = '';
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,63 @@
+/**
+ * @file style.css
+ * @description CV Fácil — Design System Central & Arquitetura Modular de Estilos.
+ * 
+ * Este arquivo atua como o ponto de entrada principal dos estilos da aplicação,
+ * estruturado de forma estritamente modular para facilitar a leitura e evolução
+ * por desenvolvedores e IAs de desenvolvimento:
+ * 
+ * 1. ./styles/fonts.css       — Definições @font-face (TASA Explorer, Clash Grotesk, Montagu Slab).
+ * 2. ./styles/variables.css   — Design Tokens e Paleta Oficial Coolors:
+ *                               ["#131515", "#2b2c28", "#339989", "#7de2d1", "#fffafb"].
+ * 3. ./styles/dither.css      — Texturas vetoriais de Dithering, gradientes e bordas tácteis.
+ * 4. ./styles/animations.css  — Curvas de transição, keyframes e classes de animação suave.
+ * 5. ./styles/components.css  — Layout, Header, Footer, Cards, Formulários, Modais e Botões.
+ * 6. ./styles/ats.css         — Relatório ATS, Gauge circular e Diffs de texto.
+ * 7. ./styles/landing.css     — Landing page, Hero section, Feature grid e preview interativo.
+ */
+
+/* ─── Ícones Externos ─── */
+@import url('https://cdn.jsdelivr.net/npm/primeicons@6.0.1/primeicons.css');
+
+/* ─── Módulos do Design System ─── */
+@import './styles/fonts.css';
+@import './styles/variables.css';
+@import './styles/dither.css';
+@import './styles/animations.css';
+@import './styles/components.css';
+@import './styles/ats.css';
+@import './styles/landing.css';
+
+/* ─── Contrato Visual Rígido CV Fácil: 100% Brutalista & Zero Cantos Arredondados ─── */
+button,
+input,
+textarea,
+select,
+.card,
+.modal,
+.modal-content,
+.badge,
+.pill,
+.icon-box,
+.btn,
+.btn-primary,
+.btn-secondary,
+.onboarding-btn-continue,
+.onboarding-back-btn,
+.onboarding-step-pill,
+.onboarding-header,
+.onboarding-footer,
+.dash-card,
+.dash-hero,
+.step-content,
+.screen-frame-viewport {
+  border-radius: 0 !important;
+}
+
+body {
+  background-color: var(--palette-black);
+  color: var(--palette-snow);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
