@@ -753,12 +753,12 @@ svg { stroke-width: 1.5 !important; }
   font-size: 0.8125rem;
   color: var(--color-text-tertiary);
 }
-.settings-modal-html, body {
+html, body {
   overflow-x: hidden;
   max-width: 100%;
 }
 
-body {
+.settings-modal-body {
   padding: 1.25rem 1.5rem 1.5rem;
   overflow-y: auto;
   flex: 1;
