@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <link rel="icon" type="image/svg+xml" href="/src/assets/favicon.svg">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Análise ATS em Andamento | CV Fácil</title>
+    <title>Análise ATS em Andamento | CvCraft</title>
     <link rel="stylesheet" href="/src/style.css">
     <script type="module" src="/src/main.js"></script>
     <style>
@@ -40,35 +40,7 @@
 </head>
 
 <body style="min-height:100vh;display:flex;flex-direction:column;background:var(--palette-black);">
-    <div class="screen-frame-viewport"></div>
-
-    <header class="onboarding-header">
-        <div class="onboarding-header-inner">
-            <div class="onboarding-left">
-                <a href="/" class="hermes-nav-brand">
-                    <span class="hermes-logo-title type-logo">CV FÁCIL</span>
-                    <span class="hermes-logo-sub type-tech">ATS ARCHITECT</span>
-                </a>
-            </div>
-
-            <div class="onboarding-center">
-                <div class="onboarding-step-pill">
-                    <span class="step-num type-tech">AUDITORIA</span>
-                    <span class="step-divider">//</span>
-                    <span class="step-name type-tech">SIMULAÇÃO DE PARSER ATS</span>
-                </div>
-            </div>
-
-            <div class="onboarding-right">
-                <span id="step-gear-mount"></span>
-            </div>
-        </div>
-        <div class="onboarding-progress-track">
-            <div id="top-progress" class="onboarding-progress-bar" style="width: 25%;"></div>
-        </div>
-    </header>
-
-    <main class="step-content" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1.5rem;">
+    <main class="page-content step-content" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;">
         <div class="loader-spinner" style="margin-bottom:2.5rem;"></div>
 
         <h2 class="type-heading" style="font-size:1.75rem;font-weight:700;color:var(--palette-snow);margin-bottom:2rem;letter-spacing:-0.025em;text-align:center;">
@@ -109,10 +81,17 @@
     <script type="module">
         import { getState, setState, resetFlow } from '/src/lib/store.js';
         import { analyzeJob } from '/src/prompts/analyze-job.js';
-        import { injectSettingsGear } from '/src/lib/settings.js';
+        import { injectStepHeader } from '/src/lib/layout.js';
 
-        const mount = document.getElementById('step-gear-mount');
-        if (mount) injectSettingsGear(mount);
+        injectStepHeader({
+            step: 2,
+            total: 7,
+            showBack: false,
+            stepBadge: 'AUDITORIA',
+            stepLabel: 'SIMULAÇÃO DE PARSER ATS'
+        });
+        const topBar = document.querySelector('.onboarding-progress-bar');
+        if (topBar) topBar.id = 'top-progress';
 
         let currentIdx = 0;
 

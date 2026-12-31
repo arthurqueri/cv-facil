@@ -33,37 +33,40 @@ function ensureFrameAndFavicon() {
   }
 }
 
-export function injectStepHeader({ step, total = 7, backHref = '/pages/dashboard.html' }) {
+export function injectStepHeader({ step, total = 7, backHref = '/pages/dashboard.html', stepLabel: customStepLabel, stepBadge, rightHtml = '', showBack = true } = {}) {
   ensureFrameAndFavicon();
 
   const pct = Math.min(100, Math.round((step / total) * 100));
-  const stepLabel = STEP_NAMES[step] || `Etapa ${step}`;
+  const stepLabel = customStepLabel || STEP_NAMES[step] || `Etapa ${step}`;
+  const badgeText = stepBadge || `${step}/${total}`;
 
   const header = document.createElement('header');
   header.className = 'onboarding-header';
   header.innerHTML = `
     <div class="onboarding-header-inner">
       <div class="onboarding-left">
+        ${showBack ? `
         <a href="${backHref}" class="onboarding-back-btn" title="Voltar ao Painel">
           <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
           <span>VOLTAR</span>
         </a>
-        <div class="onboarding-header-divider"></div>
+        <div class="onboarding-header-divider"></div>` : ''}
         <a href="/" class="hermes-nav-brand">
-          <span class="hermes-logo-title type-logo">CV FÁCIL</span>
+          <span class="hermes-logo-title type-logo">CV CRAFT</span>
           <span class="hermes-logo-sub type-tech">ATS ARCHITECT</span>
         </a>
       </div>
 
       <div class="onboarding-center">
         <div class="onboarding-step-pill">
-          <span class="step-num type-tech">${step}/${total}</span>
+          <span class="step-num type-tech">${badgeText}</span>
           <span class="step-divider">//</span>
           <span class="step-name type-tech">${stepLabel}</span>
         </div>
       </div>
 
       <div class="onboarding-right">
+        ${rightHtml}
         <span id="step-gear-mount"></span>
       </div>
     </div>
@@ -115,7 +118,7 @@ export function injectNavbar({ activePage = 'landing' } = {}) {
 
       <div class="hermes-nav-center">
         <a href="/" class="hermes-brand-stacked">
-          <span class="hermes-brand-title type-logo">CV FÁCIL</span>
+          <span class="hermes-brand-title type-logo">CV CRAFT</span>
         </a>
       </div>
 

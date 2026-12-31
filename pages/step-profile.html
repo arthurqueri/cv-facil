@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dados Pessoais & Experiência | CV Fácil</title>
+    <title>Dados Pessoais & Experiência | CvCraft</title>
     <link rel="icon" type="image/svg+xml" href="/src/assets/favicon.svg">
     <link rel="stylesheet" href="/src/style.css">
     <script type="module" src="/src/main.js"></script>
@@ -64,7 +64,7 @@
                 <div style="border:1px solid var(--color-gray-300); border-radius:0; overflow:hidden;  margin-bottom:1rem;">
                     ${renderAccordionHeader(exp.title || 'Cargo não definido', `${exp.company || 'Empresa'} • ${exp.startDate || 'Início'} - ${exp.isCurrent ? 'Atual' : (exp.endDate || 'Fim')}`, exp._expanded, idx, 'exp')}
                     <div style="display: ${exp._expanded ? 'block' : 'none'}; padding:1.25rem; border-top:1px solid var(--color-gray-200);">
-                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
+                        <div class="responsive-grid-2">
                             <input class="form-input ds-input" data-type="exp" data-field="title" data-index="${idx}" value="${exp.title || ''}" placeholder="Cargo">
                             <input class="form-input ds-input" data-type="exp" data-field="company" data-index="${idx}" value="${exp.company || ''}" placeholder="Empresa">
                             <input class="form-input ds-input" data-type="exp" data-field="startDate" data-index="${idx}" value="${exp.startDate || ''}" placeholder="Início (Mês/Ano)">
@@ -88,7 +88,7 @@
                 <div style="border:1px solid var(--color-gray-300); border-radius:0; overflow:hidden;  margin-bottom:1rem;">
                     ${renderAccordionHeader(edu.degree || 'Curso não definido', edu.institution || 'Instituição', edu._expanded, idx, 'edu')}
                     <div style="display: ${edu._expanded ? 'block' : 'none'}; padding:1.25rem; border-top:1px solid var(--color-gray-200);">
-                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
+                        <div class="responsive-grid-2">
                             <input class="form-input ds-input" data-type="edu" data-field="degree" data-index="${idx}" value="${edu.degree || ''}" placeholder="Curso/Grau">
                             <input class="form-input ds-input" data-type="edu" data-field="institution" data-index="${idx}" value="${edu.institution || ''}" placeholder="Instituição">
                             <input class="form-input ds-input" data-type="edu" data-field="startDate" data-index="${idx}" value="${edu.startDate || ''}" placeholder="Início (Ano)">
@@ -150,7 +150,7 @@
                 <div style="border:1px solid var(--color-border); border-radius:0; overflow:hidden; margin-bottom:1rem; background:var(--color-surface);">
                     ${renderAccordionHeader(titleVal || 'Nova certificação', issuerVal || 'Instituição emissora', cert._expanded, idx, 'cert')}
                     <div style="display: ${cert._expanded ? 'block' : 'none'}; padding:1.25rem; border-top:1px solid var(--color-gray-200);">
-                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
+                        <div class="responsive-grid-2">
                             <input class="form-input ds-input" style="grid-column: 1 / -1;" data-type="cert" data-field="title" data-index="${idx}" value="${titleVal.replace(/"/g, '&quot;')}" placeholder="Nome da Certificação">
                             <input class="form-input ds-input" data-type="cert" data-field="issuer" data-index="${idx}" value="${issuerVal.replace(/"/g, '&quot;')}" placeholder="Instituição emissora">
                             <input class="form-input ds-input" data-type="cert" data-field="date" data-index="${idx}" value="${dateVal.replace(/"/g, '&quot;')}" placeholder="Ano">

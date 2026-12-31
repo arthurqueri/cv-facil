@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <link rel="icon" type="image/svg+xml" href="/src/assets/favicon.svg">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Banco de Certificados | CV Fácil</title>
+    <title>Banco de Certificados | CvCraft</title>
     <link rel="stylesheet" href="/src/style.css">
     <script type="module" src="/src/main.js"></script>
 </head>
@@ -54,7 +54,7 @@
                             <label style="font-size:0.6875rem; font-weight:600; color:var(--color-text-muted); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.25rem; display:block;">Título</label>
                             <input class="form-input ds-input" data-type="cert" data-field="title" data-index="${idx}" value="${cert.title || ''}" placeholder="Nome do curso/certificado" style="padding:0.5rem 0.625rem; font-size:0.8125rem; height:auto; background:var(--color-bg);">
                         </div>
-                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
+                        <div class="responsive-grid-2" style="gap:0.75rem;margin-bottom:0;">
                             <div>
                                 <label style="font-size:0.6875rem; font-weight:600; color:var(--color-text-muted); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.25rem; display:block;">Instituição</label>
                                 <input class="form-input ds-input" data-type="cert" data-field="issuer" data-index="${idx}" value="${cert.issuer || ''}" placeholder="Emissor" style="padding:0.5rem 0.625rem; font-size:0.8125rem; height:auto; background:var(--color-bg);">

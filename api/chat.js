@@ -174,8 +174,8 @@ async function callOpenRouter(messages, { temperature = 0.2, max_tokens = 4096, 
             headers: {
                 'Authorization': `Bearer ${key}`,
                 'Content-Type': 'application/json',
-                'HTTP-Referer': 'https://cvfacil.vercel.app',
-                'X-Title': 'CVFacil - Gerador de Currículo ATS',
+                'HTTP-Referer': 'https://cvcraft.is-a.dev',
+                'X-Title': 'CvCraft - Gerador de Currículo ATS',
             },
             body: JSON.stringify({
                 model,

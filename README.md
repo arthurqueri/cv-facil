@@ -1,4 +1,4 @@
-# CvPorVaga
+# CvCraft
 
 Gerador de currículos otimizados para ATS (Applicant Tracking System). Cada currículo é gerado sob medida para uma vaga específica, usando inteligência artificial para maximizar a compatibilidade com os filtros automáticos de recrutamento.
 

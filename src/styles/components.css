@@ -14,6 +14,11 @@
   border-radius: 0 !important; /* ZERO ROUNDED BORDERS EM TODO O SISTEMA */
 }
 
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
 body {
   font-family: var(--font-sans);
   color: var(--color-text);
@@ -748,7 +753,12 @@ svg { stroke-width: 1.5 !important; }
   font-size: 0.8125rem;
   color: var(--color-text-tertiary);
 }
-.settings-modal-body {
+.settings-modal-html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+body {
   padding: 1.25rem 1.5rem 1.5rem;
   overflow-y: auto;
   flex: 1;
@@ -894,6 +904,204 @@ svg { stroke-width: 1.5 !important; }
     width: 240px !important;
     margin: -1.5rem auto 1.5rem !important;
     opacity: 0.9 !important;
+  }
+}
+
+/* ============ RESPONSIVE GRIDS & RESULT LAYOUT ============ */
+.responsive-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.responsive-grid-3 {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr 0.8fr;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.result-layout-grid {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.template-preview-card {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.5rem;
+}
+
+/* ============ MOBILE & TABLET RESPONSIVENESS ============ */
+@media (max-width: 960px) {
+  .result-layout-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1.25rem 1rem 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .screen-frame-viewport {
+    border-width: 6px;
+    outline-offset: -6px;
+  }
+
+  .page-content {
+    padding: 1.25rem 1rem;
+  }
+
+  .card {
+    padding: 1.15rem;
+  }
+
+  /* Hermes Navbar Mobile */
+  .hermes-navbar {
+    top: 6px;
+  }
+
+  .hermes-navbar-inner {
+    height: auto;
+    min-height: 3.5rem;
+    padding: 0.65rem 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+  }
+
+  .hermes-nav-center {
+    order: 1;
+    flex: 1 1 auto;
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .hermes-brand-stacked {
+    align-items: flex-start;
+  }
+
+  .hermes-brand-title {
+    font-size: 1.3rem;
+  }
+
+  .hermes-nav-right {
+    order: 2;
+    flex: 0 0 auto;
+    gap: 0.5rem;
+  }
+
+  .hermes-cta-btn {
+    padding: 0.4rem 0.65rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+  }
+
+  .hermes-nav-left {
+    order: 3;
+    flex: 1 0 100%;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .hermes-nav-link {
+    padding: 0.25rem 0.4rem;
+    font-size: 0.6875rem;
+  }
+
+  /* Onboarding Header & Footer Mobile */
+  .onboarding-header,
+  .step-header {
+    top: 6px;
+    left: 6px;
+    right: 6px;
+  }
+
+  .onboarding-header-inner,
+  .step-header-inner {
+    height: auto;
+    min-height: 3.25rem;
+    padding: 0.55rem 0.85rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .onboarding-left {
+    gap: 0.5rem;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .onboarding-logo-sub,
+  .hermes-logo-sub {
+    display: none;
+  }
+
+  .hermes-logo-title {
+    font-size: 1.2rem;
+  }
+
+  .onboarding-center {
+    order: 3;
+    flex: 1 0 100%;
+    justify-content: flex-start;
+  }
+
+  .onboarding-step-pill {
+    width: 100%;
+    font-size: 0.6875rem;
+    padding: 0.3rem 0.6rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .step-content {
+    padding-top: 7.5rem;
+    padding-bottom: 5.75rem;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  .onboarding-footer,
+  .step-footer {
+    bottom: 6px;
+    left: 6px;
+    right: 6px;
+    padding: 0.65rem 0.85rem;
+  }
+
+  .onboarding-footer-hint {
+    display: none;
+  }
+
+  .onboarding-btn-continue,
+  .btn-continue {
+    width: 100%;
+  }
+
+  .responsive-grid-2,
+  .responsive-grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .template-preview-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  #cv-preview {
+    min-height: auto !important;
+    padding: 1.15rem !important;
+    overflow-x: auto !important;
   }
 }
 

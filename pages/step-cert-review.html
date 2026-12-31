@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <link rel="icon" type="image/svg+xml" href="/src/assets/favicon.svg">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Certificados Selecionados | CV Fácil</title>
+    <title>Certificados Selecionados | CvCraft</title>
     <link rel="stylesheet" href="/src/style.css">
     <script type="module" src="/src/main.js"></script>
     <style>
@@ -245,7 +245,7 @@
                                 value="${(cert.title || '').replace(/"/g, '&quot;')}"
                                 placeholder="Nome do certificado">
                         </div>
-                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.625rem;">
+                        <div class="responsive-grid-2" style="gap:0.625rem;margin-bottom:0;">
                             <div>
                                 <label class="cert-input-label">Instituição Emissora</label>
                                 <input class="form-input cert-input" data-cert-idx="${idx}" data-cert-field="issuer"
